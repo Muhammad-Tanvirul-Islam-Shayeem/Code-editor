@@ -1,0 +1,113 @@
+<Window x:Class="LuauStudioSimulator.App.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:avalonEdit="http://icsharpcode.net/sharpdevelop/avalonedit"
+        mc:Ignorable="d"
+        Title="Luau Studio Simulator"
+        Height="900"
+        Width="1400">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="220" />
+        </Grid.RowDefinitions>
+
+        <!-- Top command bar -->
+        <Border Background="{StaticResource BackgroundSecondaryBrush}" Padding="8">
+            <StackPanel Orientation="Horizontal">
+                <Button Content="Run" Command="{Binding RunCommand}" />
+                <Button Content="Stop" Command="{Binding StopCommand}" />
+                <Button Content="Step" Command="{Binding StepCommand}" />
+                <TextBlock Margin="24,0,0,0" VerticalAlignment="Center" Text="Runtime State:" />
+                <TextBlock Margin="8,0,0,0" VerticalAlignment="Center" Text="{Binding RuntimeState}" />
+                <TextBlock Margin="24,0,0,0" VerticalAlignment="Center" Text="Current Line:" />
+                <TextBlock Margin="8,0,0,0" VerticalAlignment="Center" Text="{Binding CurrentLine}" />
+            </StackPanel>
+        </Border>
+
+        <!-- Main workspace -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="240" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="320" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Explorer panel -->
+            <Border Grid.Column="0" Background="{StaticResource BackgroundSecondaryBrush}" Margin="6">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Margin="8" FontWeight="Bold" Text="Explorer" />
+                    <TreeView Margin="8" ItemsSource="{Binding DataModelNodes}" />
+                </DockPanel>
+            </Border>
+
+            <!-- Code editor panel -->
+            <Border Grid.Column="1" Background="{StaticResource BackgroundSecondaryBrush}" Margin="6">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Margin="8" FontWeight="Bold" Text="Luau Editor" />
+                    <TabControl Margin="8" ItemsSource="{Binding Documents}" SelectedItem="{Binding SelectedDocument}">
+                        <TabControl.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Title}" />
+                            </DataTemplate>
+                        </TabControl.ItemTemplate>
+                        <TabControl.ContentTemplate>
+                            <DataTemplate>
+                                <avalonEdit:TextEditor ShowLineNumbers="True"
+                                                       FontFamily="Consolas"
+                                                       FontSize="14"
+                                                       SyntaxHighlighting="Python"
+                                                       Text="{Binding Content, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                            </DataTemplate>
+                        </TabControl.ContentTemplate>
+                    </TabControl>
+                </DockPanel>
+            </Border>
+
+            <!-- Preview and debugger panels -->
+            <Grid Grid.Column="2" Margin="6">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <Border Background="{StaticResource BackgroundSecondaryBrush}" Margin="0,0,0,6">
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Top" Margin="8" FontWeight="Bold" Text="Drawing Preview" />
+                        <ItemsControl Margin="8" ItemsSource="{Binding DrawingPreview}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Description}" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </DockPanel>
+                </Border>
+
+                <Border Grid.Row="1" Background="{StaticResource BackgroundSecondaryBrush}">
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Top" Margin="8" FontWeight="Bold" Text="Auto-complete Hints" />
+                        <ListBox Margin="8" ItemsSource="{Binding AutoCompleteSuggestions}" />
+                    </DockPanel>
+                </Border>
+            </Grid>
+        </Grid>
+
+        <!-- Console panel -->
+        <Border Grid.Row="2" Background="{StaticResource BackgroundSecondaryBrush}" Margin="6">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Top" Margin="8" FontWeight="Bold" Text="Console" />
+                <ListBox Margin="8" ItemsSource="{Binding ConsoleEntries}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Formatted}" />
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>
